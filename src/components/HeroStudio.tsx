@@ -8,7 +8,6 @@ const PILLS = [
   { label: "Who we are", href: "/who-we-are" },
   { label: "Services", href: "/services" },
   { label: "Press", href: "/press" },
-  { label: "Store", href: "/store" },
 ];
 
 // EDIT: the press feature linked under the tagline — the first feature in

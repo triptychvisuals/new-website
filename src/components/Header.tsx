@@ -143,7 +143,6 @@ const MOBILE_LINKS = [
   { label: "Philosophy", href: "/philosophy" },
   { label: "Testimonials", href: "/testimonials" },
   { label: "Press", href: "/press" },
-  { label: "Store", href: "/store" },
 ];
 
 export default function Header({ logo, overlay = false }: { logo?: string; overlay?: boolean }) {

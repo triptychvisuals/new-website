@@ -138,7 +138,6 @@ const MENUS: Record<string, Menu> = {
         heading: "More",
         items: [
           { title: "All projects", desc: "", href: "/projects" },
-          { title: "Store", desc: "", href: "/store" },
         ],
       },
     ],

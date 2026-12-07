@@ -64,6 +64,5 @@ export const site = {
     { label: "Projects", href: "/projects" }, // EDIT: the full project index
     { label: "About", href: "/about" }, // EDIT
     { label: "Press", href: "/press" }, // EDIT
-    { label: "Store", href: "/store" }, // EDIT: the store page; shows the ↗
   ],
 };

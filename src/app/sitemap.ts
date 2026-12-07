@@ -13,7 +13,6 @@ const PAGES: [string, number][] = [
   ["/testimonials", 0.6],
   ["/press", 0.6],
   ["/press/kit", 0.5],
-  ["/store", 0.5],
   ["/contact", 0.5],
   ["/privacy", 0.2],
   ["/terms", 0.2],
