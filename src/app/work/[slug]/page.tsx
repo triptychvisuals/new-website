@@ -69,7 +69,11 @@ export async function generateMetadata({
   const workIndex = content.works.findIndex((w) => workSlug(w) === slug);
   const work = workIndex >= 0 ? content.works[workIndex] : undefined;
   const found = projectBySlug(slug);
-  const p = work ? projectFromWork(work, workIndex) : found?.project;
+  // A portal work that has a twin in the site's own list (SLUG_ALIASES) takes
+  // the site's title and artist for search, e.g. "Overthink" by Wale ft. Elmiene.
+  const twin = projects.find((x) => SLUG_ALIASES[x.slug] === slug);
+  const fromFeed = work ? projectFromWork(work, workIndex) : undefined;
+  const p = fromFeed && twin ? { ...fromFeed, title: twin.title, artist: twin.artist ?? fromFeed.artist } : fromFeed ?? found?.project;
   const studio = `${site.name} ${site.suffix}`;
   // EDIT: how a project reads in search: "Overthink by Wale ft. Elmiene · Music Video"
   const name = p?.title;
