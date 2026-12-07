@@ -115,37 +115,39 @@ export function aboutGradient(index: number): string {
  * studio's videos (as of November 2026 — the counts keep climbing), the
  * Chicago Reader's "Chicagoans of Note" profile, and press coverage.
  * EDIT any line; view counts are rounded down so they stay true.
+ * Links: write [the words](/work/slug) or [the words](https://…) in a
+ * body and they become a link (site pages open in place, others in a new tab).
  */
 export const decade: { year: string; title: string; body: string }[] = [
   {
     year: "2016",
-    title: "Triptych is founded",
-    body: "Law Mahone starts the studio in Chicago straight out of Homewood-Flossmoor High School, the same year he enrolls at Tribeca Flashpoint. By December, Orlando Brown's “Picasso's Nightmare” passes 200K views.",
+    title: "In college, making videos",
+    body: "Law is in film school at Tribeca Flashpoint and shooting music videos for Chicago artists on the side, Jay Wood's [“Food for Thought”](/work/food-for-thought) among them. By December, Orlando Brown's “Picasso's Nightmare” passes 200K views.",
   }, // EDIT
   {
     year: "2017",
-    title: "The breakout year",
-    body: "Nineteen music videos in twelve months. Queen Key's “My Way” goes on to 16M+ views, and Trippie Redd's “Overweight” ft. Chris King, edited by Triptych, passes 4M.",
+    title: "“My Way”",
+    body: "Queen Key's [“My Way”](/work/my-way) becomes the breakout: 16M+ views and still climbing. Nineteen music videos in twelve months.",
   }, // EDIT
   {
     year: "2018",
-    title: "Known for the cut",
-    body: "Law makes his name in the edit, and national outlets pick up the work: Hypebeast covers Trippie Redd's “Overweight.” Sumo's “Mo' Swag” keeps the run going.",
+    title: "New voices",
+    body: "A year with new artists: Sumo's [“Mo' Swag”](https://www.youtube.com/watch?v=a-hkcUn-TWI) passes 160K views, alongside Khaliyah X's “Timing” and BigBoonieKC's [“ksubi”](https://www.youtube.com/watch?v=JuNVYH26Z7s).",
   }, // EDIT
   {
     year: "2019",
-    title: "Fifty million views",
-    body: "A degree in post-production, and the biggest year yet: Polo G's “Effortless” passes 50M views, Lil Durk's “Weirdo Hoes” 25M. Calboy's “Jazz” and Queen Key's “Dimple” remix follow.",
+    title: "The post-production run",
+    body: "A degree in post-production and a run of edits for other directors: Polo G's [“Effortless”](/work/effortless) (50M+ views), Lil Durk's [“Weirdo Hoes”](/work/weirdo-hoes) (25M+), Lil Peep's [“hellboy”](/work/hellboy) (31M+), Trippie Redd's [“Overweight”](/work/overweight) ft. Chris King (4M+) and Bali Baby's [“Coupe”](/work/coupe).",
   }, // EDIT
   {
     year: "2020",
-    title: "G Herbo and Lil Peep",
-    body: "G Herbo's “Ridin Wit It” climbs past 48M views and Lil Peep's “hellboy” past 31M — together nearly 80M for the year's releases.",
+    title: "“Ridin Wit It”",
+    body: "In the middle of the pandemic, G Herbo's [“Ridin Wit It”](/work/ridin-wit-it) lands and climbs past 48M views, the studio's most-watched video.",
   }, // EDIT
   {
     year: "2021",
-    title: "Behind the scenes",
-    body: "Complex runs Lil Zay Osama's “Shooters” ft. Doe Boy, and the studio starts sharing its sets — from Queen Key's “Too Hot” to Lil Zay Osama's “SBA.”",
+    title: "Warner Music",
+    body: "Three videos for Warner Music's Lil Zay Osama: [“SBA”](https://www.youtube.com/results?search_query=Lil+Zay+Osama+SBA), [“Shooters”](/work/shooters) ft. Doe Boy, which Complex runs, and [“We'll All Be Straight”](https://www.youtube.com/results?search_query=Lil+Zay+Osama+We%27ll+All+Be+Straight).",
   }, // EDIT
   {
     year: "2022",
@@ -169,7 +171,7 @@ export const decade: { year: string; title: string; body: string }[] = [
   }, // EDIT
   {
     year: "2026",
-    title: "Ten years, 190M+ views",
-    body: "Wale's “Overthink” ft. Elmiene passes 2.5M views in its first months. A decade in: 500+ projects, and 190M+ views across the videos.",
+    title: "Wale, “Overthink”",
+    body: "Wale's [“Overthink”](/work/overthinking) ft. Elmiene: 2.5M+ views in its first months.",
   }, // EDIT
 ];

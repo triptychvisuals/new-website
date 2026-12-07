@@ -1,12 +1,37 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { decade } from "@/lib/about";
 import { haptic } from "@/lib/haptics";
 
 // EDIT: the section's heading copy
 const LABEL = "Our story";
 const HEADING = "Ten years of imagination in motion";
+
+// EDIT: how a link in a year's story looks
+const LINK = "text-foreground underline decoration-foreground/30 underline-offset-[3px] transition-colors hover:decoration-foreground";
+
+/** A story's text with its [words](href) turned into links: site pages open in place, the rest in a new tab. */
+function rich(body: string): ReactNode[] {
+  const out: ReactNode[] = [];
+  const re = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+  let last = 0;
+  for (let m = re.exec(body); m; m = re.exec(body)) {
+    if (m.index > last) out.push(body.slice(last, m.index));
+    const [, text, href] = m;
+    out.push(
+      href.startsWith("/") ? (
+        <Link key={m.index} href={href} className={LINK}>{text}</Link>
+      ) : (
+        <a key={m.index} href={href} target="_blank" rel="noopener noreferrer" className={LINK}>{text}</a>
+      )
+    );
+    last = m.index + m[0].length;
+  }
+  if (last < body.length) out.push(body.slice(last));
+  return out;
+}
 
 /** Same golden-angle hues as the rest of the site — one colour per year. */
 const hueFor = (i: number) => Math.round((i * 137.508) % 360);
@@ -144,7 +169,7 @@ export default function Decade() {
                     </span>
                   </div>
                   <h3 className="mt-5 text-[clamp(1.5rem,2.4vw,2.25rem)] font-medium leading-[1.15] tracking-[-0.02em]">{y.title}</h3>
-                  <p className="mt-3 max-w-[560px] text-[17px] leading-relaxed text-muted">{y.body}</p>
+                  <p className="mt-3 max-w-[560px] text-[17px] leading-relaxed text-muted">{rich(y.body)}</p>
                 </li>
               );
             })}
