@@ -7,6 +7,7 @@ const doc = legalBySlug("disclaimer")!;
 export const metadata: Metadata = {
   title: doc.title,
   description: doc.lead,
+  alternates: { canonical: "/disclaimer" },
 };
 
 export default function Page() {

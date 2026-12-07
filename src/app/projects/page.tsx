@@ -12,6 +12,7 @@ import { getSiteContent } from "@/lib/siteContent";
 export const metadata: Metadata = {
   title: "Projects", // EDIT
   description: "Every project — music videos, commercials and brand films from Chicago since 2016.", // EDIT
+  alternates: { canonical: "/projects" },
 };
 
 // EDIT: the numbers under the title (value / label).

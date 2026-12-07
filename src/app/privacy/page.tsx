@@ -7,6 +7,7 @@ const doc = legalBySlug("privacy")!;
 export const metadata: Metadata = {
   title: doc.title,
   description: doc.lead,
+  alternates: { canonical: "/privacy" },
 };
 
 export default function Page() {

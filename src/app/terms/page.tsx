@@ -7,6 +7,7 @@ const doc = legalBySlug("terms")!;
 export const metadata: Metadata = {
   title: doc.title,
   description: doc.lead,
+  alternates: { canonical: "/terms" },
 };
 
 export default function Page() {

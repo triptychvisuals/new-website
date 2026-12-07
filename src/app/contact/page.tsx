@@ -29,6 +29,7 @@ import { getSiteContent } from "@/lib/siteContent";
 export const metadata: Metadata = {
   title: "Contact", // EDIT
   description: "Contact Triptych Studios — 211 W. Wacker Drive, Chicago. Start a project, or write to the studio or press.", // EDIT
+  alternates: { canonical: "/contact" },
 };
 
 // EDIT: what happens after someone writes in.

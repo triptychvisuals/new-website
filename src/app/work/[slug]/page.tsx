@@ -9,6 +9,7 @@ import {
   placeholderGradient,
   projectMedia,
   slugify,
+  POST_PRODUCTION,
 } from "@/lib/projects";
 import Header from "@/components/Header";
 import ProjectDetail, { type MoreProject } from "@/components/ProjectDetail";
@@ -65,17 +66,32 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const content = await getSiteContent();
-  const work = content.works.find((w) => workSlug(w) === slug);
+  const workIndex = content.works.findIndex((w) => workSlug(w) === slug);
+  const work = workIndex >= 0 ? content.works[workIndex] : undefined;
   const found = projectBySlug(slug);
-  const title = work?.title ?? found?.project.title;
+  const p = work ? projectFromWork(work, workIndex) : found?.project;
+  const studio = `${site.name} ${site.suffix}`;
+  // EDIT: how a project reads in search: "Overthink by Wale ft. Elmiene · Music Video"
+  const name = p?.title;
+  const post = p?.category === POST_PRODUCTION;
+  const kind = post ? (p?.roles?.length ? p.roles.join(", ") : "Post-production") : p?.category;
+  const title = name ? [p?.artist ? `${name} by ${p.artist}` : name, kind].filter(Boolean).join(" · ") : undefined;
   const description =
-    work?.synopsis ?? `${title ?? "A project"} by ${site.name} ${site.suffix}.`;
+    work?.synopsis ??
+    (name
+      ? post
+        ? `${kind} on ${p?.artist ? `${p.artist}'s ` : ""}“${name}”${p?.director ? ` (directed by ${p.director})` : ""}${p?.year ? `, ${p.year}` : ""}, by ${studio}, a creative production company in Chicago.`
+        : `A ${(p?.category ?? "video").toLowerCase()} for ${p?.artist ? `${p.artist}'s ` : ""}“${name}”${p?.year ? ` (${p.year})` : ""}, made by ${studio}, a creative production company in Chicago.`
+      : `A project by ${studio}.`);
+  // The same video under the portal's address is the one Google should list.
+  const alias = SLUG_ALIASES[slug];
+  const canonSlug = alias && content.works.some((w) => workSlug(w) === alias) ? alias : slug;
   // The first frame is the picture Pinterest, iMessage and the rest show
   // for the page: a portal-published frame first, else one on disk, else
   // the clip's poster.
   const frames = [...(work?.frames ?? []), ...framesFor(slug)];
   const image = frames[0] ?? work?.clipPoster;
-  const pageUrl = `${site.url}/work/${slug}`;
+  const pageUrl = `${site.url}/work/${canonSlug}`;
   return {
     title: title ? title : "Project",
     description,

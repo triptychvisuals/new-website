@@ -13,6 +13,7 @@ import { getSiteContent } from "@/lib/siteContent";
 export const metadata: Metadata = {
   title: "About", // EDIT
   description: "Who we are — cinematic storytelling, film, and motion.", // EDIT
+  alternates: { canonical: "/about" },
 };
 
 export default async function AboutPage() {

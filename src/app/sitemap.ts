@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
-import { projects } from "@/lib/projects";
+import { projects, slugify } from "@/lib/projects";
+import { SLUG_ALIASES } from "@/lib/previews";
+import { getSiteContent } from "@/lib/siteContent";
 
 // EDIT: every public page, with how much search engines should weigh it.
 const PAGES: [string, number][] = [
@@ -20,10 +22,19 @@ const PAGES: [string, number][] = [
   ["/disclaimer", 0.2],
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// Every project page: the portal's works and the ones written into the site,
+// each video once (a site slug with a portal twin uses the portal's address).
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
+  const content = await getSiteContent();
+  const feed = content.works.map((w) => w.slug || slugify(w.title ?? "")).filter(Boolean);
+  const slugs = new Set<string>(feed);
+  for (const p of projects) {
+    const alias = SLUG_ALIASES[p.slug];
+    slugs.add(alias && slugs.has(alias) ? alias : p.slug);
+  }
   return [
     ...PAGES.map(([p, priority]) => ({ url: `${site.url}${p}`, lastModified: now, priority })),
-    ...projects.map((p) => ({ url: `${site.url}/work/${p.slug}`, lastModified: now, priority: 0.5 })),
+    ...[...slugs].map((s) => ({ url: `${site.url}/work/${s}`, lastModified: now, priority: 0.5 })),
   ];
 }

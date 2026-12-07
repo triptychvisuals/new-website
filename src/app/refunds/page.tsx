@@ -7,6 +7,7 @@ const doc = legalBySlug("refunds")!;
 export const metadata: Metadata = {
   title: doc.title,
   description: doc.lead,
+  alternates: { canonical: "/refunds" },
 };
 
 export default function Page() {
