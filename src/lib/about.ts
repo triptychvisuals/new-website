@@ -1,4 +1,5 @@
 import { site } from "@/lib/site";
+import { READER_URL } from "@/lib/press";
 // -------------------------------------------------------------------------
 // EDIT: All About-page copy lives here. Rebranded to Triptych from the
 // reference; swap in real clients, services, history and testimonials.
@@ -167,7 +168,7 @@ export const decade: { year: string; title: string; body: string }[] = [
   {
     year: "2025",
     title: "Chicagoans of Note",
-    body: "The Chicago Reader profiles Law in its “Chicagoans of Note” series, and “Feel the Love” arrives.",
+    body: `The [Chicago Reader profiles Law](${READER_URL}) in its “Chicagoans of Note” series, and “Feel the Love” arrives.`,
   }, // EDIT
   {
     year: "2026",

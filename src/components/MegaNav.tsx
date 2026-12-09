@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { projects, placeholderGradient, projectMedia } from "@/lib/projects";
 import { youtubePoster } from "@/lib/youtube";
 import { site } from "@/lib/site";
+import { READER_URL } from "@/lib/press";
 
 /**
  * Desktop nav: plain text links that open a full-width panel under the
@@ -52,8 +53,7 @@ type Menu = {
 };
 
 // EDIT: the Chicago Reader feature (also linked from the About press card).
-const PRESS_URL =
-  "https://chicagoreader.com/music/chicagoans-of-note/lawrence-law-mahone-triptych-visuals-video/";
+const PRESS_URL = READER_URL;
 
 // EDIT: the newest video — its slug (the end of its /work/… link) gets the
 // NEW badge in the Projects dropdown and on the preview player. Set it to

@@ -3,10 +3,10 @@ import path from "path";
 import Reveal from "@/components/Reveal";
 import RuleLabel from "@/components/RuleLabel";
 import { stats, aboutGradient } from "@/lib/about";
+import { READER_URL } from "@/lib/press";
 
 // EDIT: the featured press card (purple box) links here.
-const PRESS_URL =
-  "https://chicagoreader.com/music/chicagoans-of-note/lawrence-law-mahone-triptych-visuals-video/";
+const PRESS_URL = READER_URL;
 // EDIT: drop the article photo at public/about/press-chicago-reader.jpg and it
 // becomes the card background automatically (until then, the gradient shows).
 const PRESS_PHOTO = "/about/press-chicago-reader.jpg";

@@ -16,12 +16,17 @@ export type Feature = {
   hue: number;
 };
 
+// EDIT: the Chicago Reader "Chicagoans of Note" profile — every link to it on
+// the site (hero, About, nav, Press, timeline) reads this one URL.
+export const READER_URL =
+  "https://chicagoreader.com/music/chicagoans-of-note/lawrence-law-mahone-triptych-visuals-video/";
+
 export const features: Feature[] = [
   {
     outlet: "Chicago Reader",
     series: "Chicagoans of Note",
     title: "Law Mahone, founder of Triptych Visuals",
-    url: "https://chicagoreader.com/music/chicagoans-of-note/lawrence-law-mahone-triptych-visuals-video/",
+    url: READER_URL,
     date: "2025", // EDIT
     quote:
       "Lawrence “Law” Mahone and his video company, Triptych Visuals, have been commissioned by a long list of hip-hop artists.",
@@ -31,7 +36,7 @@ export const features: Feature[] = [
 
 /** Outlets that have premiered or covered the work. EDIT */
 export const mentions: { outlet: string; what: string; url?: string }[] = [
-  { outlet: "Chicago Reader", what: "Profile — Chicagoans of Note" },
+  { outlet: "Chicago Reader", what: "Profile — Chicagoans of Note", url: READER_URL },
   { outlet: "Lyrical Lemonade", what: "Premieres — Khaliyah X, Queen Key, ’LGado", url: "https://lyricallemonade.com/search?query=triptych+visuals" },
   { outlet: "Complex", what: "Lil Zay Osama — “Shooters”", url: "https://www.complex.com/music/lil-zay-osama-trench-baby-mixtape" },
   { outlet: "Hypebeast", what: "Trippie Redd — “Overweight”", url: "https://hypebeast.com/2018/11/trippie-redd-chris-king-overweight-video" },
