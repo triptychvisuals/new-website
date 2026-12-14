@@ -16,6 +16,7 @@ const SLUGS = [
   "poetic-street-talk",
   "obsessive-compulsive-imagination",
   "symptom",
+  "cohn-wedding",
 ];
 
 // The same project under another address (the portal's slug vs the

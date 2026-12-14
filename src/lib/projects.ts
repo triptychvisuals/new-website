@@ -89,6 +89,8 @@ const AUTHORED: Authored[] = [
     // face + hands stay in frame instead of empty text headroom up top.
     objectPosition: "50% 60%",
   }, // EDIT: youtube id
+  // EDIT: Films. category "Film" gives them the Films filter on /projects. Add a youtube id once the full film is up.
+  { title: "Cohn Wedding", year: "2024", video: "/previews/cohn-wedding.mp4", category: "Film", standalone: true },
   { title: "Poetic Street Talk", artist: "Englewood Tommy", year: "2024", video: "/previews/poetic-street-talk.mp4", standalone: true },
   { title: "Feel the Love", artist: "Jay Wood", year: "2024", video: "/reels/feel-the-love.mp4", youtube: "4LQP9E6W-3w" },
   { title: "Locked In", artist: "G Herbo", year: "2022", youtube: "n3JAY-3H8Ao", standalone: true },
