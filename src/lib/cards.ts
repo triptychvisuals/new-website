@@ -7,7 +7,7 @@ import {
   type Project,
 } from "@/lib/projects";
 import type { PortalWork } from "@/lib/siteContent";
-import { previewFor, type Preview } from "@/lib/previews";
+import { previewFor, youtubeLoopFor, type Preview, type YouTubeLoop } from "@/lib/previews";
 
 /** A gallery-ready card: a portal project, or an authored fallback. */
 export type CardData = {
@@ -18,6 +18,8 @@ export type CardData = {
   href?: string;
   /** A short silent loop that plays while the card is on screen (lib/previews). */
   preview?: Preview;
+  /** No clip file: a stretch of its YouTube video loops instead. */
+  ytLoop?: YouTubeLoop;
 };
 
 /**
@@ -81,5 +83,8 @@ export function mergeCards(works: PortalWork[] = []): CardData[] {
 
 /** Every card gets its animated preview, when there is one. */
 function withPreviews(cards: CardData[]): CardData[] {
-  return cards.map((c) => ({ ...c, preview: previewFor(c.project.slug) }));
+  return cards.map((c) => {
+    const preview = previewFor(c.project.slug);
+    return { ...c, preview, ytLoop: preview ? undefined : youtubeLoopFor(c.project.slug, c.project.youtube) };
+  });
 }

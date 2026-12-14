@@ -91,9 +91,9 @@ const AUTHORED: Authored[] = [
   }, // EDIT: youtube id
   { title: "Poetic Street Talk", artist: "Englewood Tommy", year: "2024", video: "/previews/poetic-street-talk.mp4", standalone: true },
   { title: "Feel the Love", artist: "Jay Wood", year: "2024", video: "/reels/feel-the-love.mp4", youtube: "4LQP9E6W-3w" },
-  { title: "Locked In", artist: "G Herbo", year: "2022", youtube: "n3JAY-3H8Ao" },
-  { title: "Ridin Wit It", artist: "G Herbo", year: "2020", youtube: "k5coDLFQrj0" }, // Triptych's most-watched video
-  { title: "OK Cool", year: "2023" }, // EDIT: artist + youtube id
+  { title: "Locked In", artist: "G Herbo", year: "2022", youtube: "n3JAY-3H8Ao", standalone: true },
+  { title: "OK Cool", artist: "CEO Trayle", year: "2020", youtube: "gTlSvYgIiv8", standalone: true }, // ~ year: the song's release
+  { title: "Ridin Wit It", artist: "G Herbo", year: "2020", youtube: "k5coDLFQrj0", standalone: true }, // Triptych's most-watched video
   { title: "Wiscansin", year: "2023" }, // EDIT: artist + youtube id
   { title: "Bogus", year: "2022" }, // EDIT: artist + youtube id
   { title: "Letter to the Game", artist: "Young Tee Tee", year: "2021", youtube: "EBX9TMi5tao" },

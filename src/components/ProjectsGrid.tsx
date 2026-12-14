@@ -8,6 +8,7 @@ import { mergeCards, type CardData } from "@/lib/cards";
 import type { PortalWork } from "@/lib/siteContent";
 import VideoGearIcon from "./VideoGearIcon";
 import PreviewLoop from "./PreviewLoop";
+import YouTubeLoop from "./YouTubeLoop";
 
 type View = "grid" | "list";
 
@@ -111,7 +112,7 @@ export default function ProjectsGrid({ works = [] }: { works?: PortalWork[] }) {
       </div>
 
       {view === "grid" ? (
-        <div className="grid grid-cols-1 gap-x-6 gap-y-12 pt-10 sm:grid-cols-2 sm:pt-12 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-12 pt-10 sm:grid-cols-2 sm:pt-12 lg:grid-cols-3">
           {rest.map((c) => (
             <GridCard key={c.project.slug} card={c} />
           ))}
@@ -147,7 +148,7 @@ const isVideo = (src?: string) => !!src && /\.(mp4|webm)(\?.*)?$/i.test(src);
  * on hover); else a colour poster.
  */
 function Media({ card, sizes = "" }: { card: CardData; sizes?: string }) {
-  const { project, index, media, preview } = card;
+  const { project, index, media, preview, ytLoop } = card;
   const reel = project.video ?? media;
   const fit = project.objectPosition ? { objectPosition: project.objectPosition } : undefined;
   const cls = `absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] ${sizes}`;
@@ -156,6 +157,8 @@ function Media({ card, sizes = "" }: { card: CardData; sizes?: string }) {
       <div className="absolute inset-0" style={{ background: placeholderGradient(index) }} />
       {preview ? (
         <PreviewLoop src={preview.src} poster={preview.poster} style={fit} className={cls} />
+      ) : ytLoop ? (
+        <YouTubeLoop loop={ytLoop} poster={media} className="transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
       ) : (
         <>
           {!reel && (
