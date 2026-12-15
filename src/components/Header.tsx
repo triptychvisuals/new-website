@@ -180,12 +180,13 @@ export default function Header({ logo, overlay = false }: { logo?: string; overl
     };
   }, [menuOpen]);
 
-  const clear = overlay && !scrolled && !panelOpen && !menuOpen;
+  // The bar sits above the hero now, so it is never see-through.
+  const clear = false && overlay && !scrolled && !panelOpen && !menuOpen;
 
   return (
     // data-site-header: the header's hook for anything that needs to find it.
     // On the home page (overlay) -mb pulls the hero up under the bar.
-    <header data-site-header className={`sticky top-0 z-40 ${overlay ? "-mb-[60px] lg:-mb-[72px]" : ""}`}>
+    <header data-site-header className={`sticky top-0 z-40 `}>
       <div
         // Over the hero the bar is forced dark, so the links read white on
         // the footage whatever the page's theme.
