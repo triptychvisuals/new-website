@@ -185,17 +185,15 @@ export default function Header({ logo, overlay = false }: { logo?: string; overl
   return (
     // data-site-header: the header's hook for anything that needs to find it.
     // On the home page (overlay) -mb pulls the hero up under the bar.
-    <header data-site-header className={`sticky top-0 z-40 ${overlay ? "-mb-14 lg:-mb-16" : ""}`}>
+    <header data-site-header className={`sticky top-0 z-40 ${overlay ? "-mb-[60px] lg:-mb-[72px]" : ""}`}>
       <div
         // Over the hero the bar is forced dark, so the links read white on
         // the footage whatever the page's theme.
         data-theme={clear ? "dark" : undefined}
-        className={`relative transition-colors duration-300 ${clear ? "bg-transparent" : "bg-background"}`}
+        // EDIT: the floating rounded bar: inset from the edges, glass over the hero
+        className={`relative mx-auto mt-3 max-w-[1760px] rounded-full border backdrop-blur-xl transition-colors duration-300 mx-3 lg:mx-5 lg:mt-4 ${clear ? "border-white/15 bg-black/30" : "border-hairline bg-background/85"}`}
       >
-        {clear && (
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-28 bg-gradient-to-b from-black/55 to-transparent" />
-        )}
-        <div className="mx-auto flex h-14 max-w-[1760px] items-center px-5 lg:h-16 lg:px-10">
+        <div className="mx-auto flex h-12 items-center pl-4 pr-2 lg:h-14 lg:pl-6 lg:pr-2.5">
           {/* Desktop: logo · links ............ theme · Contact · Start a project */}
           <div className="hidden min-w-0 flex-1 items-center gap-6 lg:flex">
             <Logo src={logo} />

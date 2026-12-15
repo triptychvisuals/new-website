@@ -33,7 +33,9 @@ export default function HeroStudio({
   return (
     <>
     {/* EDIT: the hero's height — most of the first screen */}
-    <section className="relative isolate flex h-[78svh] min-h-[520px] items-center justify-center overflow-hidden bg-black text-white lg:h-[88svh]" aria-label="Showreel">
+    {/* EDIT: the hero's inset + corner radius (the rounded frame) */}
+    <div className="px-2 pt-2 lg:px-3 lg:pt-3">
+    <section className="relative isolate flex h-[78svh] min-h-[520px] items-center justify-center overflow-hidden rounded-[22px] bg-black text-white lg:h-[88svh] lg:rounded-[32px]" aria-label="Showreel">
       {/* The reel (clips cycle every few seconds — EDIT clips in HeroReel) */}
       <HeroReel />
       {/* Shade: darker at the top for the header, a dim middle for the
@@ -51,6 +53,7 @@ export default function HeroStudio({
           the tagline stays as the page's (unseen) h1 for search. */}
       {!intro && <h1 className="sr-only">{tagline}</h1>}
     </section>
+    </div>
 
     {/* Under the video: the tagline small on the left, the ways in as
         plain text links on the right. */}
