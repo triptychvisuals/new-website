@@ -180,21 +180,19 @@ export default function Header({ logo, overlay = false }: { logo?: string; overl
     };
   }, [menuOpen]);
 
-  // The bar sits above the hero now, so it is never see-through.
-  const clear = false && overlay && !scrolled && !panelOpen && !menuOpen;
 
   return (
     // data-site-header: the header's hook for anything that needs to find it.
     // On the home page (overlay) -mb pulls the hero up under the bar.
-    <header data-site-header className={`sticky top-0 z-40 `}>
+    <header data-site-header className={`sticky top-0 z-40 ${overlay ? "-mb-14 lg:-mb-16" : ""}`}>
       <div
         // Over the hero the bar is forced dark, so the links read white on
         // the footage whatever the page's theme.
-        data-theme={clear ? "dark" : undefined}
-        // EDIT: the floating rounded bar: inset from the edges, glass over the hero
-        className={`relative mx-auto mt-3 max-w-[1760px] rounded-full border backdrop-blur-xl transition-colors duration-300 mx-3 lg:mx-5 lg:mt-4 ${clear ? "border-white/15 bg-black/30" : "border-hairline bg-background/85"}`}
+        // EDIT: the bar is always solid black (white links), on every page
+        data-theme="dark"
+        className="relative bg-black"
       >
-        <div className="mx-auto flex h-12 items-center pl-4 pr-2 lg:h-14 lg:pl-6 lg:pr-2.5">
+        <div className="mx-auto flex h-14 max-w-[1760px] items-center px-5 lg:h-16 lg:px-10">
           {/* Desktop: logo · links ............ theme · Contact · Start a project */}
           <div className="hidden min-w-0 flex-1 items-center gap-6 lg:flex">
             <Logo src={logo} />
