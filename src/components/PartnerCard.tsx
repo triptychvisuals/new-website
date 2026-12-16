@@ -6,7 +6,7 @@ import LiveViews from "./LiveViews";
 
 // EDIT: the partners shown here — the labels (lib/projects clients) plus
 // brands. A partner with no logo file in /public/partners shows its name.
-const PARTNERS = [...clients, "Under Armour"];
+export const PARTNERS = [...clients, "Under Armour"];
 
 /**
  * Drop real logo files into /public/partners and they replace the text
@@ -34,7 +34,7 @@ const DEFAULT_LOGO_SIZE = "h-[60%]";
 const TILE = 176;
 
 
-function logoFor(
+export function logoFor(
   name: string
 ): { src: string; white: boolean; size: string } | undefined {
   const dir = path.join(process.cwd(), "public", "partners");
