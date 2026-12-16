@@ -145,32 +145,11 @@ const MOBILE_LINKS = [
   { label: "Press", href: "/press" },
 ];
 
-export default function Header({ logo, overlay = false }: { logo?: string; overlay?: boolean }) {
+// `overlay` is kept so existing pages still compile; the bar is always solid
+// black now, so it changes nothing.
+export default function Header({ logo }: { logo?: string; overlay?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [panelOpen, setPanelOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const close = () => setMenuOpen(false);
-
-  // Over the hero (home page): see-through, white type on a soft top shade,
-  // until the page scrolls past most of the video — then solid.
-  useEffect(() => {
-    if (!overlay) return;
-    let raf = 0;
-    const check = () => {
-      raf = 0;
-      // EDIT: how far down (× screen height) the bar turns solid
-      setScrolled(window.scrollY > window.innerHeight * 0.55);
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(check);
-    };
-    check();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, [overlay]);
 
   // The phone menu takes the screen: the page under it stays put.
   useEffect(() => {
@@ -183,21 +162,21 @@ export default function Header({ logo, overlay = false }: { logo?: string; overl
 
   return (
     // data-site-header: the header's hook for anything that needs to find it.
-    // On the home page (overlay) -mb pulls the hero up under the bar.
-    <header data-site-header className={`sticky top-0 z-40 ${overlay ? "-mb-14 lg:-mb-16" : ""}`}>
+    // EDIT: the bar is always solid black; the hero starts below it.
+    <header data-site-header className="sticky top-0 z-40">
       <div
         // Over the hero the bar is forced dark, so the links read white on
         // the footage whatever the page's theme.
         // EDIT: the bar is always solid black (white links), on every page
         data-theme="dark"
         // over the hero it is see-through black, so the wall plays under it
-        className={`relative transition-colors duration-300 ${overlay && !scrolled && !panelOpen && !menuOpen ? "bg-black/40 backdrop-blur-md" : "bg-black"}`}
+        className="relative bg-black"
       >
         <div className="mx-auto flex h-14 max-w-[1760px] items-center px-5 lg:h-16 lg:px-10">
           {/* Desktop: logo · links ............ theme · Contact · Start a project */}
           <div className="hidden min-w-0 flex-1 items-center gap-6 lg:flex">
             <Logo src={logo} />
-            <MegaNav nav={site.nav} onOpenChange={setPanelOpen} />
+            <MegaNav nav={site.nav} />
             <div className="ml-auto flex items-center gap-2">
               <ThemeToggle />
               <PillLink href="/contact">Contact</PillLink>

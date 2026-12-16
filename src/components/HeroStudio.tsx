@@ -32,10 +32,9 @@ export default function HeroStudio({
 }) {
   return (
     <>
-    {/* EDIT: the hero's shape: the reel at 16:9, full width. On desktop it
-        runs under the see-through header; on phones (where 16:9 is short)
-        it starts just below it. */}
-    <section className="relative isolate mt-14 aspect-video w-full overflow-hidden bg-black text-white lg:mt-0" aria-label="Showreel">
+    {/* EDIT: the hero's shape: the reel at 16:9, full width, right under
+        the black header */}
+    <section className="relative isolate aspect-video w-full overflow-hidden bg-black text-white lg:mt-0" aria-label="Showreel">
       {/* The reel: shots from the work, one after another (EDIT: the shots
           in lib/heroClips.ts, fade time in HeroReel) */}
       <HeroReel />
