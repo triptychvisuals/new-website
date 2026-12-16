@@ -44,7 +44,7 @@ function Tile({ clip, style }: { clip: HeroClip; style: React.CSSProperties }) {
       loop
       playsInline
       preload="metadata"
-      className="h-full w-full object-cover opacity-80 transition-opacity duration-300 group-hover:opacity-100"
+      className="h-full w-full object-cover opacity-60 transition-opacity duration-300 group-hover:opacity-100"
     />
   );
   const cls =

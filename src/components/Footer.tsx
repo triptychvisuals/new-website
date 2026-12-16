@@ -102,6 +102,11 @@ export default function Footer() {
         ))}
       </div>
 
+      {/* EDIT: the giant sign-off */}
+      <div aria-hidden className="mx-auto mt-16 max-w-[1760px] select-none text-right text-[clamp(4.5rem,20vw,21rem)] font-semibold leading-[0.8] tracking-[-0.06em]">
+        ©{new Date().getFullYear()}
+      </div>
+
       {/* Bottom row */}
       <div className="mx-auto mt-16 flex max-w-[1760px] flex-col gap-4 border-t border-hairline py-8 text-[14px] text-muted lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">

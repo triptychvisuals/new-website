@@ -39,6 +39,18 @@ export default function HeroStudio({
       {/* The video carries the hero on its own. Without the strip below,
           the tagline stays as the page's (unseen) h1 for search. */}
       {!intro && <h1 className="sr-only">{tagline}</h1>}
+
+      {/* EDIT: the corner type over the wall (boutique / gallery poster) */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between px-5 pb-6 pt-20 text-white mix-blend-difference lg:px-10 lg:pb-10 lg:pt-24">
+        <div className="flex items-start justify-between text-[clamp(2.5rem,8.5vw,9rem)] font-semibold uppercase leading-[0.86] tracking-[-0.05em]">
+          <span>Triptych<br />Studios</span>
+          <span className="text-right">Chi<br />cago</span>
+        </div>
+        <div className="flex items-end justify-between text-[clamp(2.5rem,8.5vw,9rem)] font-semibold uppercase leading-[0.86] tracking-[-0.05em]">
+          <span>&amp;</span>
+          <span className="text-right">Music<br />Videos</span>
+        </div>
+      </div>
     </section>
 
     {/* Under the video: the tagline small on the left, the ways in as

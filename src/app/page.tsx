@@ -5,6 +5,8 @@ import Header from "@/components/Header";
 import HeroStudio from "@/components/HeroStudio";
 import PartnerCard from "@/components/PartnerCard";
 import SelectedWorks from "@/components/SelectedWorks";
+import WorkIndex from "@/components/WorkIndex";
+import Statement from "@/components/Statement";
 import Decade from "@/components/Decade";
 import ClosingCTA from "@/components/ClosingCTA";
 import Footer from "@/components/Footer";
@@ -24,6 +26,10 @@ export default async function Home() {
       <main className="relative min-h-screen">
         <Header logo={content.logo} overlay />
         <HeroStudio tagline={content.tagline} intro={false} />
+        {/* The index: huge project titles between hairlines */}
+        <WorkIndex />
+        {/* The studio statement */}
+        <Statement />
         {/* Global Impact — the labels, the live views and the numbers — right under the video */}
         <PartnerCard />
         <SelectedWorks />
