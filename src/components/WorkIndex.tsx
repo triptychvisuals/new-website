@@ -28,7 +28,12 @@ export default function WorkIndex() {
   };
 
   return (
-    <section aria-label="Index" className="bg-background px-5 py-20 text-foreground sm:py-28 lg:px-10">
+    <section aria-label="Index" className="relative isolate overflow-hidden bg-background px-5 py-20 text-foreground sm:py-28 lg:px-10">
+      {/* The hovered project also plays faintly behind the whole index.
+          EDIT: opacity-[0.14] sets how faint. */}
+      <div aria-hidden className={`pointer-events-none absolute inset-0 -z-10 transition-opacity duration-500 ${preview ? "opacity-[0.14]" : "opacity-0"}`}>
+        {preview && <video key={preview.src} src={preview.src} autoPlay muted loop playsInline className="h-full w-full object-cover" />}
+      </div>
       <div className="mx-auto max-w-[1760px]">
         <div className="mb-8 flex items-baseline justify-between text-[14px] text-muted">
           {/* EDIT: the index's labels */}
