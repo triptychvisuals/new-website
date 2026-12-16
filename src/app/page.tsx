@@ -3,7 +3,7 @@
 import type { Viewport } from "next";
 import Header from "@/components/Header";
 import HeroStudio from "@/components/HeroStudio";
-import PartnerCard from "@/components/PartnerCard";
+import GlobalImpact from "@/components/GlobalImpact";
 import SelectedWorks from "@/components/SelectedWorks";
 import WorkIndex from "@/components/WorkIndex";
 import Statement from "@/components/Statement";
@@ -31,7 +31,7 @@ export default async function Home() {
         {/* The studio statement */}
         <Statement />
         {/* Global Impact — the labels, the live views and the numbers — right under the video */}
-        <PartnerCard logos={false} />
+        <GlobalImpact />
         <SelectedWorks />
         {/* The 2016 → 2026 timeline */}
         <Decade />
