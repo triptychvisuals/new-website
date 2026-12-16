@@ -116,7 +116,11 @@ export default function TileWall() {
       }
       const el = wall.current;
       if (el) {
-        const w = Math.min(460, Math.max(220, window.innerWidth * 0.24));
+        // tiles sized so the rows fill the whole hero top to bottom (with a
+        // little spare above and below), and never narrower than 24vw
+        const h = el.clientHeight + 60;
+        const fill = ((h - GAP * (ROWS - 1)) / ROWS) * (16 / 9);
+        const w = Math.max(fill, Math.min(460, window.innerWidth * 0.24));
         el.style.setProperty("--tw", `${w}px`);
         const step = w + GAP;
         const total = step * PER_ROW;
@@ -167,7 +171,7 @@ export default function TileWall() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 75% 70% at 50% 45%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.75) 80%, #000 100%), linear-gradient(to bottom, rgba(0,0,0,0) 70%, var(--background) 100%)",
+            "radial-gradient(ellipse 90% 85% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%), linear-gradient(to bottom, rgba(0,0,0,0) 88%, var(--background) 100%)",
         }}
       />
     </div>

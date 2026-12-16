@@ -190,7 +190,8 @@ export default function Header({ logo, overlay = false }: { logo?: string; overl
         // the footage whatever the page's theme.
         // EDIT: the bar is always solid black (white links), on every page
         data-theme="dark"
-        className="relative bg-black"
+        // over the hero it is see-through black, so the wall plays under it
+        className={`relative transition-colors duration-300 ${overlay && !scrolled && !panelOpen && !menuOpen ? "bg-black/40 backdrop-blur-md" : "bg-black"}`}
       >
         <div className="mx-auto flex h-14 max-w-[1760px] items-center px-5 lg:h-16 lg:px-10">
           {/* Desktop: logo · links ............ theme · Contact · Start a project */}
