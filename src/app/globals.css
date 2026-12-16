@@ -325,17 +325,6 @@ html.lenis body {
   .hero-label { animation: none; }
 }
 
-/* The hero bento board (components/BentoBoard): a new box pops in, a box
-   that just took a merge gives a little bump, 2048-style. */
-@keyframes bento-pop {
-  from { transform: scale(0.4); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
-}
-@keyframes bento-pulse {
-  40% { transform: scale(1.06); }
-  to { transform: scale(1); }
-}
-
 /* The type system: two voices of DM Sans that sit together.
    .t-display: the headlines, in tight bold caps (work index, section titles).
    .t-label:   the small labels above and around them, in spaced-out caps.

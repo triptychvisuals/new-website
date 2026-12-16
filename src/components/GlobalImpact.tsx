@@ -72,17 +72,12 @@ function Stat({ i, align }: { i: number; align: "left" | "right" }) {
  */
 export default function GlobalImpact() {
   return (
-    <section aria-label="Global impact" className="overflow-hidden bg-background px-5 py-24 text-foreground sm:py-32 lg:px-10">
+    <section aria-label="Global impact" className="overflow-hidden bg-background px-5 pb-24 pt-10 text-foreground sm:pb-32 sm:pt-12 lg:px-10">
       <div className="mx-auto max-w-[1760px]">
-        <div className="flex items-baseline justify-between t-label text-muted">
-          <span>Global Impact</span>
-          <span>(Reach, since 2016)</span>
-        </div>
-        <h2 className="mt-6 max-w-[14ch] t-display text-[clamp(2.5rem,7vw,7rem)]">
-          From Chicago to everywhere
-        </h2>
+        {/* No visible heading: the globe leads the section */}
+        <h2 className="sr-only">From Chicago to everywhere</h2>
 
-        <div className="mt-12 grid grid-cols-1 items-center gap-10 lg:mt-4 lg:grid-cols-[1fr_minmax(0,620px)_1fr]">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_minmax(0,620px)_1fr]">
           <div className="order-2 grid grid-cols-2 gap-10 lg:order-1 lg:grid-cols-1 lg:gap-24">
             <Stat i={0} align="left" />
             <Stat i={1} align="left" />

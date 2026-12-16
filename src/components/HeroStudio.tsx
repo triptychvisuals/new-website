@@ -1,5 +1,5 @@
 import Link from "next/link";
-import BentoBoard from "@/components/BentoBoard";
+import HeroReel from "@/components/HeroReel";
 import { features } from "@/lib/press";
 
 // EDIT: the quick links in the strip under the video.
@@ -32,11 +32,13 @@ export default function HeroStudio({
 }) {
   return (
     <>
-    {/* EDIT: the hero's height: the whole screen under the header */}
-    <section className="relative isolate flex h-[100svh] min-h-[520px] items-center justify-center overflow-hidden bg-black text-white lg:h-[100svh]" aria-label="Showreel">
-      {/* The work as bento boxes that slide and merge like 2048; swipe or
-          use the arrow keys to move them (EDIT: grid + timing in BentoBoard) */}
-      <BentoBoard />
+    {/* EDIT: the hero's shape: the reel at 16:9, full width. On desktop it
+        runs under the see-through header; on phones (where 16:9 is short)
+        it starts just below it. */}
+    <section className="relative isolate mt-14 aspect-video w-full overflow-hidden bg-black text-white lg:mt-0" aria-label="Showreel">
+      {/* The reel: shots from the work, one after another (EDIT: the shots
+          in lib/heroClips.ts, fade time in HeroReel) */}
+      <HeroReel />
       {/* The video carries the hero on its own. Without the strip below,
           the tagline stays as the page's (unseen) h1 for search. */}
       {!intro && <h1 className="sr-only">{tagline}</h1>}
