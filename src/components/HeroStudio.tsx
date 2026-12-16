@@ -1,5 +1,5 @@
 import Link from "next/link";
-import HeroReel from "@/components/HeroReel";
+import TileWall from "@/components/TileWall";
 import { features } from "@/lib/press";
 
 // EDIT: the quick links in the strip under the video.
@@ -34,19 +34,8 @@ export default function HeroStudio({
     <>
     {/* EDIT: the hero's height — most of the first screen */}
     <section className="relative isolate flex h-[78svh] min-h-[520px] items-center justify-center overflow-hidden bg-black text-white lg:h-[88svh]" aria-label="Showreel">
-      {/* The reel (clips cycle every few seconds — EDIT clips in HeroReel) */}
-      <HeroReel />
-      {/* Shade: darker at the top for the header, a dim middle for the
-          headline, and a fade into the page at the bottom. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            "linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 70%, var(--background) 100%)",
-        }}
-      />
-
+      {/* EDIT: the curved wall of reel tiles (shape in TileWall) */}
+      <TileWall />
       {/* The video carries the hero on its own. Without the strip below,
           the tagline stays as the page's (unseen) h1 for search. */}
       {!intro && <h1 className="sr-only">{tagline}</h1>}
