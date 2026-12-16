@@ -6,7 +6,7 @@ import { HERO_CLIPS, HERO_FEATURED, HERO_OPENING, type HeroClip } from "@/lib/he
 import { SLUG_ALIASES } from "@/lib/previews";
 
 // EDIT: the wall's shape: rows, tiles per row, and how hard it curves.
-const ROWS = 4;
+const ROWS = 5;
 const PER_ROW = 7;
 const BEND_Y = 11; // degrees each column turns toward the middle
 const PUSH_Z = 46; // px each column steps toward you (squared), so the edges wrap
@@ -44,7 +44,7 @@ function Tile({ clip, style }: { clip: HeroClip; style: React.CSSProperties }) {
       loop
       playsInline
       preload="metadata"
-      className="h-full w-full object-cover opacity-60 transition-opacity duration-300 group-hover:opacity-100"
+      className="h-full w-full object-cover opacity-80 transition-opacity duration-300 group-hover:opacity-100"
     />
   );
   const cls =

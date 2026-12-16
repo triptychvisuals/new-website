@@ -32,25 +32,13 @@ export default function HeroStudio({
 }) {
   return (
     <>
-    {/* EDIT: the hero's height — most of the first screen */}
-    <section className="relative isolate flex h-[78svh] min-h-[520px] items-center justify-center overflow-hidden bg-black text-white lg:h-[88svh]" aria-label="Showreel">
+    {/* EDIT: the hero's height: the whole screen under the header */}
+    <section className="relative isolate flex h-[100svh] min-h-[520px] items-center justify-center overflow-hidden bg-black text-white lg:h-[100svh]" aria-label="Showreel">
       {/* EDIT: the curved wall of reel tiles (shape in TileWall) */}
       <TileWall />
       {/* The video carries the hero on its own. Without the strip below,
           the tagline stays as the page's (unseen) h1 for search. */}
       {!intro && <h1 className="sr-only">{tagline}</h1>}
-
-      {/* EDIT: the corner type over the wall (boutique / gallery poster) */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between px-5 pb-6 pt-20 text-white mix-blend-difference lg:px-10 lg:pb-10 lg:pt-24">
-        <div className="flex items-start justify-between text-[clamp(2.5rem,8.5vw,9rem)] font-semibold uppercase leading-[0.86] tracking-[-0.05em]">
-          <span>Triptych<br />Studios</span>
-          <span className="text-right">Chi<br />cago</span>
-        </div>
-        <div className="flex items-end justify-between text-[clamp(2.5rem,8.5vw,9rem)] font-semibold uppercase leading-[0.86] tracking-[-0.05em]">
-          <span>&amp;</span>
-          <span className="text-right">Music<br />Videos</span>
-        </div>
-      </div>
     </section>
 
     {/* Under the video: the tagline small on the left, the ways in as
