@@ -19,7 +19,7 @@ export default function ClosingCTA() {
     <section aria-label="Start a project" className="bg-background px-5 pb-24 pt-8 text-foreground sm:pb-32 lg:px-10">
       <div className="mx-auto max-w-[1760px]">
         <div className="flex flex-col items-center rounded-[28px] bg-surface px-6 py-20 text-center sm:py-28">
-          <h2 className="max-w-[16ch] text-[clamp(2.5rem,6.5vw,5.5rem)] font-medium leading-[1.0] tracking-[-0.035em]">{HEADING}</h2>
+          <h2 className="max-w-[16ch] t-display text-[clamp(2.5rem,6.5vw,6rem)]">{HEADING}</h2>
           <p className="mt-6 max-w-[520px] text-[17px] leading-relaxed text-muted sm:text-[18px]">{LINE}</p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <a href={site.contactUrl} className="inline-flex h-12 items-center gap-1.5 rounded-full bg-foreground px-7 text-[16px] font-medium text-background transition-colors hover:bg-foreground/85">

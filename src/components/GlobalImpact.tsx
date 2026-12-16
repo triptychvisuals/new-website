@@ -54,7 +54,7 @@ function Stat({ i, align }: { i: number; align: "left" | "right" }) {
   if (!st) return null;
   return (
     <div className={`flex flex-col ${align === "right" ? "lg:items-end lg:text-right" : ""}`}>
-      <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+      <span className="t-label text-muted">
         ({String(i + 1).padStart(2, "0")}) {COORDS[i]}
       </span>
       <span className="mt-2 text-[clamp(3rem,7vw,6.5rem)] font-semibold leading-[0.9] tracking-[-0.05em]">
@@ -74,20 +74,20 @@ export default function GlobalImpact() {
   return (
     <section aria-label="Global impact" className="overflow-hidden bg-background px-5 py-24 text-foreground sm:py-32 lg:px-10">
       <div className="mx-auto max-w-[1760px]">
-        <div className="flex items-baseline justify-between text-[14px] text-muted">
+        <div className="flex items-baseline justify-between t-label text-muted">
           <span>Global Impact</span>
           <span>(Reach, since 2016)</span>
         </div>
-        <h2 className="mt-6 max-w-[14ch] text-[clamp(2.5rem,7vw,7rem)] font-semibold uppercase leading-[0.9] tracking-[-0.05em]">
+        <h2 className="mt-6 max-w-[14ch] t-display text-[clamp(2.5rem,7vw,7rem)]">
           From Chicago to everywhere
         </h2>
 
-        <div className="mt-12 grid items-center gap-10 lg:mt-4 lg:grid-cols-[1fr_minmax(0,620px)_1fr]">
+        <div className="mt-12 grid grid-cols-1 items-center gap-10 lg:mt-4 lg:grid-cols-[1fr_minmax(0,620px)_1fr]">
           <div className="order-2 grid grid-cols-2 gap-10 lg:order-1 lg:grid-cols-1 lg:gap-24">
             <Stat i={0} align="left" />
             <Stat i={1} align="left" />
           </div>
-          <Globe className="order-1 mx-auto aspect-square w-full max-w-[620px] cursor-grab active:cursor-grabbing lg:order-2" />
+          <Globe className="order-1 mx-auto aspect-square w-full min-w-0 max-w-[620px] cursor-grab active:cursor-grabbing lg:order-2" />
           <div className="order-3 grid grid-cols-2 gap-10 lg:grid-cols-1 lg:gap-24">
             <Stat i={2} align="right" />
             <Stat i={3} align="right" />

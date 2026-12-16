@@ -87,7 +87,7 @@ export default function Footer() {
         {/* The columns */}
         {COLUMNS.map((c) => (
           <div key={c.heading}>
-            <p className="text-[14px] text-muted">{c.heading}</p>
+            <p className="t-label text-muted">{c.heading}</p>
             <ul className="mt-4 space-y-2.5">
               {c.links.map((l) => (
                 <li key={l.label}>

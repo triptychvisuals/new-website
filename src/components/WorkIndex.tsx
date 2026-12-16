@@ -35,7 +35,7 @@ export default function WorkIndex() {
         {preview && <video key={preview.src} src={preview.src} autoPlay muted loop playsInline className="h-full w-full object-cover" />}
       </div>
       <div className="mx-auto max-w-[1760px]">
-        <div className="mb-8 flex items-baseline justify-between text-[14px] text-muted">
+        <div className="mb-8 flex items-baseline justify-between t-label text-muted">
           {/* EDIT: the index's labels */}
           <span>Index</span>
           <span>(Selected work, {LIST.length})</span>
@@ -51,7 +51,7 @@ export default function WorkIndex() {
               }`}
             >
               {/* EDIT: title size */}
-              <span className="min-w-0 truncate text-[clamp(2.25rem,7.2vw,7.5rem)] font-semibold uppercase leading-[0.92] tracking-[-0.045em]">
+              <span className="min-w-0 truncate t-display text-[clamp(2.25rem,7.2vw,7.5rem)]">
                 {p.title}
               </span>
               <span className="hidden shrink-0 pb-2 text-right text-[14px] leading-tight text-muted sm:block">

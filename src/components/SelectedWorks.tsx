@@ -18,7 +18,7 @@ export default function SelectedWorks() {
       <div className="px-5 lg:px-10">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[760px]">
-            <h2 className="text-[clamp(2.25rem,5vw,4rem)] font-medium leading-[1.04] tracking-[-0.03em]">Premium Social Content</h2>
+            <h2 className="t-display text-[clamp(2.25rem,5vw,4.5rem)]">Premium Social Content</h2>
             <p className="mt-5 text-[17px] leading-relaxed text-muted sm:text-[18px]">{LEAD}</p>
           </div>
           <Link

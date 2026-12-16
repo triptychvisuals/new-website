@@ -22,7 +22,7 @@ export default function Statement() {
           <dl className="shrink-0 space-y-4 text-[14px]">
             {NOTES.map((n) => (
               <div key={n.k}>
-                <dt className="text-muted">{n.k}</dt>
+                <dt className="t-label text-muted">{n.k}</dt>
                 <dd>{n.v}</dd>
               </div>
             ))}

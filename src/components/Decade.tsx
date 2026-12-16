@@ -81,8 +81,8 @@ export default function Decade() {
         {/* Heading row */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-[15px] text-muted">{LABEL}</p>
-            <h2 className="mt-4 max-w-[820px] text-[clamp(2.25rem,5vw,4rem)] font-medium leading-[1.04] tracking-[-0.03em]">{HEADING}</h2>
+            <p className="t-label text-muted">{LABEL}</p>
+            <h2 className="mt-4 max-w-[820px] t-display text-[clamp(2.25rem,5vw,4.5rem)]">{HEADING}</h2>
           </div>
           <p className="text-[15px] text-muted tabular-nums">
             {first} — {final}
