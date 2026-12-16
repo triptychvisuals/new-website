@@ -1,5 +1,5 @@
 import Link from "next/link";
-import TileWall from "@/components/TileWall";
+import BentoBoard from "@/components/BentoBoard";
 import { features } from "@/lib/press";
 
 // EDIT: the quick links in the strip under the video.
@@ -34,9 +34,9 @@ export default function HeroStudio({
     <>
     {/* EDIT: the hero's height: the whole screen under the header */}
     <section className="relative isolate flex h-[100svh] min-h-[520px] items-center justify-center overflow-hidden bg-black text-white lg:h-[100svh]" aria-label="Showreel">
-      {/* The curved wall of reel tiles: drifts on its own, drag it with a
-          thumb or the mouse (shape + speed in TileWall) */}
-      <TileWall />
+      {/* The work as bento boxes that slide and merge like 2048; swipe or
+          use the arrow keys to move them (EDIT: grid + timing in BentoBoard) */}
+      <BentoBoard />
       {/* The video carries the hero on its own. Without the strip below,
           the tagline stays as the page's (unseen) h1 for search. */}
       {!intro && <h1 className="sr-only">{tagline}</h1>}
