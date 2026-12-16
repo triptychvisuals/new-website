@@ -31,7 +31,7 @@ export default async function Home() {
         {/* The studio statement */}
         <Statement />
         {/* Global Impact — the labels, the live views and the numbers — right under the video */}
-        <PartnerCard />
+        <PartnerCard logos={false} />
         <SelectedWorks />
         {/* The 2016 → 2026 timeline */}
         <Decade />

@@ -34,7 +34,8 @@ export default function HeroStudio({
     <>
     {/* EDIT: the hero's height: the whole screen under the header */}
     <section className="relative isolate flex h-[100svh] min-h-[520px] items-center justify-center overflow-hidden bg-black text-white lg:h-[100svh]" aria-label="Showreel">
-      {/* EDIT: the curved wall of reel tiles (shape in TileWall) */}
+      {/* The curved wall of reel tiles: drifts on its own, drag it with a
+          thumb or the mouse (shape + speed in TileWall) */}
       <TileWall />
       {/* The video carries the hero on its own. Without the strip below,
           the tagline stays as the page's (unseen) h1 for search. */}

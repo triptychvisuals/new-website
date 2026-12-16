@@ -27,19 +27,20 @@ export default function Statement() {
               </div>
             ))}
           </dl>
-          {/* EDIT: the logo row: each mark sits in the same box (h / w below) */}
-          <ul aria-label="Labels and brands we work with" className="grid grid-cols-3 items-center gap-x-6 gap-y-8 sm:grid-cols-[repeat(9,minmax(0,1fr))] lg:max-w-[62%] lg:flex-1 lg:gap-x-8">
+          {/* EDIT: the logo row: each mark on a rounded tile, one row across */}
+          <ul aria-label="Labels and brands we work with" className="grid grid-cols-3 gap-3 sm:grid-cols-[repeat(9,minmax(0,1fr))] lg:max-w-[64%] lg:flex-1">
             {logos.map(({ name, logo }) => (
-              <li key={name} className="flex h-12 items-center justify-center lg:h-14" title={name}>
+              <li key={name} title={name} className="relative grid aspect-square place-items-center rounded-[22px] bg-surface lg:rounded-[20px]">
                 {logo ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={logo.src}
                     alt={name}
-                    className={`max-h-full w-auto max-w-full object-contain opacity-80 ${logo.white ? "[filter:invert(1)] dark:[filter:none]" : "dark:[filter:invert(1)]"}`}
+                    draggable={false}
+                    className={`absolute inset-0 m-auto ${logo.size} w-auto max-w-[78%] object-contain ${logo.white ? "[filter:invert(1)] dark:[filter:none]" : "dark:[filter:invert(1)]"}`}
                   />
                 ) : (
-                  <span className="text-center text-[12px] font-medium leading-tight">{name}</span>
+                  <span className="px-2 text-center text-[12px] font-medium leading-tight text-foreground/80">{name}</span>
                 )}
               </li>
             ))}

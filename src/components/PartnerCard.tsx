@@ -71,7 +71,11 @@ const BOB = [7, 8, 8.5, 6.8, 9, 9.4, 7.5, 7.2];
  * the columns don't fit, the tiles sit in rows above the headline instead. Logos are the files in /public/partners
  * (see above); a partner with no file shows its name.
  */
-export default function PartnerCard() {
+export default function PartnerCard({
+  // EDIT: false = no logo tiles here (the home page shows them under the
+  // studio statement instead)
+  logos = true,
+}: { logos?: boolean } = {}) {
   const items = PARTNERS.map((name) => ({ name, logo: logoFor(name) }));
   const tile = (it: (typeof items)[number]) =>
     it.logo ? (
@@ -89,9 +93,9 @@ export default function PartnerCard() {
 
   return (
     <section aria-label="Labels we work with" className="relative overflow-hidden bg-background px-5 py-20 sm:py-28 xl:px-10 xl:py-20">
-      <div className="mx-auto xl:grid xl:min-h-[960px] xl:max-w-[1760px] xl:grid-cols-[minmax(0,1fr)_minmax(0,760px)_minmax(0,1fr)] xl:gap-x-12">
+      <div className={logos ? "mx-auto xl:grid xl:min-h-[960px] xl:max-w-[1760px] xl:grid-cols-[minmax(0,1fr)_minmax(0,760px)_minmax(0,1fr)] xl:gap-x-12" : "mx-auto max-w-[1760px]"}>
       {/* Wide screens: a column of tiles each side, staggered */}
-      {[0, 1].map((side) => (
+      {logos && [0, 1].map((side) => (
         <div key={side} aria-hidden className={`hidden xl:flex xl:flex-col xl:justify-between ${side === 1 ? "xl:order-3" : ""}`}>
           {items
             .map((it, i) => ({ it, i }))
@@ -113,13 +117,13 @@ export default function PartnerCard() {
 
       <div className="relative mx-auto flex max-w-[760px] flex-col items-center text-center xl:order-2 xl:w-full xl:justify-center">
         {/* Narrower screens: the tiles in rows of three above */}
-        <div className="mb-10 flex w-full max-w-[560px] flex-wrap justify-center gap-3 sm:gap-4 xl:hidden">
+        {logos && <div className="mb-10 flex w-full max-w-[560px] flex-wrap justify-center gap-3 sm:gap-4 xl:hidden">
           {items.map((it) => (
             <span key={it.name} className="relative grid aspect-square w-[calc((100%-1.5rem)/3)] place-items-center rounded-[24px] bg-surface sm:w-[calc((100%-2rem)/3)]">
               {tile(it)}
             </span>
           ))}
-        </div>
+        </div>}
         {/* EDIT: the section's copy */}
         <p className="text-[15px] text-muted">Labels we work with</p>
         <h2 className="mt-4 text-[clamp(2.25rem,5.5vw,4.75rem)] font-medium leading-[1.04] tracking-[-0.03em]">
