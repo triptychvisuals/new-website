@@ -378,7 +378,7 @@ export default function MegaNav({
 
       {/* Panel — full width, solid, under the header */}
       <div
-        className={`absolute inset-x-0 top-full z-50 bg-background transition-[opacity,transform] duration-200 ease-out ${
+        className={`absolute inset-x-0 top-full z-50 mt-2 overflow-hidden rounded-[18px] bg-background transition-[opacity,transform] duration-200 ease-out ${
           active ? "visible translate-y-0 opacity-100" : "pointer-events-none invisible -translate-y-1 opacity-0"
         }`}
       >

@@ -163,14 +163,15 @@ export default function Header({ logo }: { logo?: string; overlay?: boolean }) {
   return (
     // data-site-header: the header's hook for anything that needs to find it.
     // EDIT: the bar is always solid black; the hero starts below it.
-    <header data-site-header className="sticky top-0 z-40">
+    <header data-site-header className="sticky top-0 z-40 px-2 pt-2 sm:px-3 sm:pt-3 lg:px-4 lg:pt-4">
       <div
         // Over the hero the bar is forced dark, so the links read white on
         // the footage whatever the page's theme.
         // EDIT: the bar is always solid black (white links), on every page
         data-theme="dark"
         // over the hero it is see-through black, so the wall plays under it
-        className="relative bg-black"
+        // EDIT: the bar is a rounded rectangle; the radius is rounded-[…]
+        className="relative rounded-[14px] bg-black sm:rounded-[18px]"
       >
         <div className="mx-auto flex h-14 max-w-[1760px] items-center px-5 lg:h-16 lg:px-10">
           {/* Desktop: logo · links ............ theme · Contact · Start a project */}
@@ -225,7 +226,7 @@ export default function Header({ logo }: { logo?: string; overlay?: boolean }) {
 
       {/* Phone menu — the full screen under the bar */}
       <div
-        className={`fixed inset-x-0 bottom-0 top-14 overflow-y-auto bg-background transition-opacity duration-200 lg:hidden ${
+        className={`fixed inset-x-0 bottom-0 top-16 overflow-y-auto sm:top-[68px] bg-background transition-opacity duration-200 lg:hidden ${
           menuOpen ? "visible opacity-100" : "pointer-events-none invisible opacity-0"
         }`}
       >

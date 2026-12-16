@@ -32,9 +32,11 @@ export default function HeroStudio({
 }) {
   return (
     <>
-    {/* EDIT: the hero's shape: the reel at 16:9, full width, right under
-        the black header */}
-    <section className="relative isolate aspect-video w-full overflow-hidden bg-black text-white lg:mt-0" aria-label="Showreel">
+    {/* EDIT: the hero's shape: the reel at 16:9 with rounded corners,
+        inset a little from the page edges, right under the black header.
+        The corner radius is the rounded-[…] values, the inset the p-… values. */}
+    <div className="bg-background px-2 pt-2 sm:px-3 sm:pt-3 lg:px-4 lg:pt-4">
+    <section className="relative isolate aspect-video w-full overflow-hidden rounded-[14px] bg-black text-white sm:rounded-[22px] lg:rounded-[28px]" aria-label="Showreel">
       {/* The reel: shots from the work, one after another (EDIT: the shots
           in lib/heroClips.ts, fade time in HeroReel) */}
       <HeroReel />
@@ -42,6 +44,7 @@ export default function HeroStudio({
           the tagline stays as the page's (unseen) h1 for search. */}
       {!intro && <h1 className="sr-only">{tagline}</h1>}
     </section>
+    </div>
 
     {/* Under the video: the tagline small on the left, the ways in as
         plain text links on the right. */}
